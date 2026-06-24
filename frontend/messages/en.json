@@ -1,0 +1,35 @@
+{
+  "common": {
+    "appName": "BubiDubigramm",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "auth": {
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "createAccount": "Create account",
+    "creatingAccount": "Creating account...",
+    "alreadyHaveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "loginComingSoon": "Login page is coming soon.",
+    "dontHaveAccount": "Don't have an account?",
+    "createOne": "Create one",
+    "createYourAccount": "Create your account",
+    "registerDescription": "Join BubiDubigramm and start chatting with friends."
+  },
+  "chat": {
+    "emptyState": "Chats will appear here."
+  },
+  "validation": {
+    "usernameMin": "Username must be at least 3 characters",
+    "usernameMax": "Username must be at most 32 characters",
+    "usernameInvalid": "Username can only contain letters, numbers, and underscores",
+    "invalidEmail": "Enter a valid email address",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordMax": "Password must be at most 72 characters",
+    "passwordsDoNotMatch": "Passwords do not match"
+  }
+}

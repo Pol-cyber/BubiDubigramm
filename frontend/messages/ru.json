@@ -1,0 +1,35 @@
+{
+  "common": {
+    "appName": "BubiDubigramm",
+    "language": "Язык",
+    "theme": "Тема"
+  },
+  "auth": {
+    "username": "Имя пользователя",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "confirmPassword": "Подтвердите пароль",
+    "createAccount": "Создать аккаунт",
+    "creatingAccount": "Создание аккаунта...",
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "signIn": "Войти",
+    "somethingWentWrong": "Что-то пошло не так. Попробуйте ещё раз.",
+    "loginComingSoon": "Страница входа скоро появится.",
+    "dontHaveAccount": "Ещё нет аккаунта?",
+    "createOne": "Создать аккаунт",
+    "createYourAccount": "Создайте аккаунт",
+    "registerDescription": "Присоединяйтесь к BubiDubigramm и начинайте общаться с друзьями."
+  },
+  "chat": {
+    "emptyState": "Здесь будут отображаться чаты."
+  },
+  "validation": {
+    "usernameMin": "Имя пользователя должно содержать минимум 3 символа",
+    "usernameMax": "Имя пользователя должно содержать не более 32 символов",
+    "usernameInvalid": "Имя пользователя может содержать только буквы, цифры и подчёркивания",
+    "invalidEmail": "Введите корректный адрес электронной почты",
+    "passwordMin": "Пароль должен содержать минимум 8 символов",
+    "passwordMax": "Пароль должен содержать не более 72 символов",
+    "passwordsDoNotMatch": "Пароли не совпадают"
+  }
+}
