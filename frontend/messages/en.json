@@ -13,12 +13,14 @@
     "creatingAccount": "Creating account...",
     "alreadyHaveAccount": "Already have an account?",
     "signIn": "Sign in",
+    "signingIn": "Signing in...",
     "somethingWentWrong": "Something went wrong. Please try again.",
-    "loginComingSoon": "Login page is coming soon.",
     "dontHaveAccount": "Don't have an account?",
     "createOne": "Create one",
     "createYourAccount": "Create your account",
-    "registerDescription": "Join BubiDubigramm and start chatting with friends."
+    "registerDescription": "Join BubiDubigramm and start chatting with friends.",
+    "loginDescription": "Sign in to your account to continue.",
+    "logout": "Logout"
   },
   "chat": {
     "emptyState": "Chats will appear here."

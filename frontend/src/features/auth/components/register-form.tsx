@@ -1,18 +1,19 @@
-'use client';
+"use client";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { useForm } from 'react-hook-form';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useForm } from "react-hook-form";
 
-import { AuthField } from '@/features/auth/components/auth-field';
-import { useRegister } from '@/features/auth/hooks/use-register';
+import { AuthField } from "@/features/auth/components/auth-field";
+import { useRegister } from "@/features/auth/hooks/use-register";
 import {
   registerSchema,
   type RegisterFormValues,
-} from '@/features/auth/schemas/register.schema';
-import { ApiError } from '@/lib/api/errors';
-import { ROUTES } from '@/routes';
+} from "@/features/auth/schemas/register.schema";
+import { ApiError } from "@/lib/api/errors";
+import { ROUTES } from "@/routes";
+import { Button } from "@/components/button";
 
 export function RegisterForm() {
   const t = useTranslations();
@@ -26,10 +27,10 @@ export function RegisterForm() {
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      username: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      username: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
@@ -41,7 +42,7 @@ export function RegisterForm() {
     registerMutation.error instanceof ApiError
       ? registerMutation.error.message
       : registerMutation.error
-        ? t('auth.somethingWentWrong')
+        ? t("auth.somethingWentWrong")
         : null;
 
   const isPending = isSubmitting || registerMutation.isPending;
@@ -49,37 +50,37 @@ export function RegisterForm() {
   return (
     <form onSubmit={onSubmit} className="flex w-full flex-col gap-4">
       <AuthField
-        label={t('auth.username')}
+        label={t("auth.username")}
         autoComplete="username"
         disabled={isPending}
         error={
           errors.username?.message ? t(errors.username.message) : undefined
         }
-        {...register('username')}
+        {...register("username")}
       />
 
       <AuthField
-        label={t('auth.email')}
+        label={t("auth.email")}
         type="email"
         autoComplete="email"
         disabled={isPending}
         error={errors.email?.message ? t(errors.email.message) : undefined}
-        {...register('email')}
+        {...register("email")}
       />
 
       <AuthField
-        label={t('auth.password')}
+        label={t("auth.password")}
         type="password"
         autoComplete="new-password"
         disabled={isPending}
         error={
           errors.password?.message ? t(errors.password.message) : undefined
         }
-        {...register('password')}
+        {...register("password")}
       />
 
       <AuthField
-        label={t('auth.confirmPassword')}
+        label={t("auth.confirmPassword")}
         type="password"
         autoComplete="new-password"
         disabled={isPending}
@@ -88,7 +89,7 @@ export function RegisterForm() {
             ? t(errors.confirmPassword.message)
             : undefined
         }
-        {...register('confirmPassword')}
+        {...register("confirmPassword")}
       />
 
       {serverError ? (
@@ -97,21 +98,17 @@ export function RegisterForm() {
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="mt-2 h-11 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {isPending ? t('auth.creatingAccount') : t('auth.createAccount')}
-      </button>
+      <Button type="submit" disabled={isPending} className="mt-2">
+        {isPending ? t("auth.creatingAccount") : t("auth.createAccount")}
+      </Button>
 
       <p className="text-center text-sm text-muted">
-        {t('auth.alreadyHaveAccount')}{' '}
+        {t("auth.alreadyHaveAccount")}{" "}
         <Link
           href={ROUTES.login}
           className="font-medium text-foreground underline-offset-4 hover:underline"
         >
-          {t('auth.signIn')}
+          {t("auth.signIn")}
         </Link>
       </p>
     </form>

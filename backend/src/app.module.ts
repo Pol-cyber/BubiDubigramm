@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
-import { AuthModule } from './api/auth/auth.module';
-import { PrismaModule } from './infra/prisma/prisma.module';
+import { InfraModule } from './infra/infra.module';
+import { ApiModule } from './api/api.module';
 
 @Module({
   imports: [
@@ -11,8 +11,8 @@ import { PrismaModule } from './infra/prisma/prisma.module';
       envFilePath: '.env',
       isGlobal: true,
     }),
-    PrismaModule,
-    AuthModule,
+    InfraModule,
+    ApiModule,
   ],
   controllers: [AppController],
   providers: [AppService],

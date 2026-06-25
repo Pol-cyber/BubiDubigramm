@@ -1,8 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from "react";
 
-import { Iconify } from '../iconify/iconify';
+import { Iconify } from "../iconify/iconify";
+import { Button } from "../button";
+import { cn } from "@/lib/utils";
 
 export type CustomSelectOption<T extends string | number> = {
   label: string;
@@ -32,23 +34,23 @@ function CustomSelectInner<T extends string | number>({
       }
     }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const selectedOption = options.find((option) => option.value === value);
 
   return (
     <div ref={ref} className="relative w-20">
-      <button
+      <Button
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground transition hover:bg-hover cursor-pointer"
+        onClick={() => setOpen((value) => !value)}
+        className="w-full px-3 flex justify-between items-center gap-1"
       >
         <span>{selectedOption?.label ?? placeholder}</span>
 
-        <Iconify icon={open ? 'fe:arrow-up' : 'fe:arrow-down'} width={18} />
-      </button>
+        <Iconify icon={open ? "fe:arrow-up" : "fe:arrow-down"} width={18} />
+      </Button>
 
       {open && (
         <div className="absolute z-50 w-full overflow-hidden rounded-lg border border-border bg-card shadow-lg">
@@ -56,19 +58,19 @@ function CustomSelectInner<T extends string | number>({
             const active = option.value === selectedOption?.value;
 
             return (
-              <button
+              <Button
                 key={String(option.value)}
-                type="button"
                 onClick={() => {
                   onChange(option.value);
                   setOpen(false);
                 }}
-                className={`w-full px-3 py-2 text-left text-sm transition hover:bg-hover cursor-pointer ${
-                  active ? 'bg-selected font-medium' : ''
-                }`}
+                className={cn(
+                  "w-full px-3 flex rounded-none",
+                  active && "bg-selected font-medium",
+                )}
               >
                 {option.label}
-              </button>
+              </Button>
             );
           })}
         </div>

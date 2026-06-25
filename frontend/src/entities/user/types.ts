@@ -10,7 +10,16 @@ export interface RegisterPayload {
   password: string;
 }
 
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
 export interface AuthResponse {
   accessToken: string;
-  user: AuthUser;
+  user?: AuthUser;
+}
+
+export interface RefreshResponse {
+  accessToken: string;
 }

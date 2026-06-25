@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useRouter, usePathname } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useRouter, usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 
-import { CustomSelect } from '@/components/custom-select/custom-select';
-import { locales, type Locale } from '@/i18n/routing';
+import { CustomSelect } from "@/components/custom-select";
+import { locales, type Locale } from "@/i18n/routing";
 
 const localeOptions = locales.map((locale) => ({
   label: locale.toUpperCase(),

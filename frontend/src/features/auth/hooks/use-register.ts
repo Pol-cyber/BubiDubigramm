@@ -1,22 +1,26 @@
-'use client';
+"use client";
 
-import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
+import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
-import { register } from '@/features/auth/api/auth.api';
-import type { RegisterFormValues } from '@/features/auth/schemas/register.schema';
-import { ROUTES } from '@/routes';
-import { useAuthStore } from '@/stores/auth-store';
+import type { RegisterFormValues } from "@/features/auth/schemas/register.schema";
+import { ROUTES } from "@/routes";
+import { user as userEntity } from "@/entities";
+import type { AuthResponse } from "@/entities/user/types";
 
 export function useRegister() {
   const router = useRouter();
-  const setSession = useAuthStore((state) => state.setSession);
 
   return useMutation({
     mutationFn: ({ confirmPassword: _, ...payload }: RegisterFormValues) =>
-      register(payload),
-    onSuccess: ({ accessToken, user }) => {
-      setSession(accessToken, user);
+      userEntity.api.register(payload),
+    onSuccess: (data: AuthResponse) => {
+      const { accessToken, user } = data;
+      if (user) {
+        userEntity.store.setSession(accessToken, user);
+      } else {
+        userEntity.store.setAccessToken(accessToken);
+      }
       router.push(ROUTES.chats);
     },
   });
