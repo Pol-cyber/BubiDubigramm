@@ -1,17 +1,29 @@
 import { create } from "zustand";
 
-import type { AuthUser } from "./types";
+import type { User } from "./types";
 import api from "./api";
 
 const ACCESS_TOKEN_KEY = "accessToken";
 
 interface UserAuthState {
   accessToken: string | null;
-  user?: AuthUser | null;
+  user: User | null;
+}
+
+function readAccessTokenFromCookie(): string | null {
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  const match = document.cookie.match(
+    new RegExp(`(?:^|; )${ACCESS_TOKEN_KEY}=([^;]*)`),
+  );
+
+  return match?.[1] ? decodeURIComponent(match[1]) : null;
 }
 
 function setAccessTokenCookie(token: string) {
-  document.cookie = `${ACCESS_TOKEN_KEY}=${token}; path=/; SameSite=Lax`;
+  document.cookie = `${ACCESS_TOKEN_KEY}=${encodeURIComponent(token)}; path=/; SameSite=Lax`;
 }
 
 function clearAccessTokenCookie() {
@@ -24,18 +36,46 @@ const useStore = create<UserAuthState>(() => ({
 }));
 
 const get = useStore.getState;
-const set = (value: UserAuthState) =>
+const set = (value: Partial<UserAuthState>) =>
   useStore.setState((state) => ({ ...state, ...value }));
 
 const methods = {
-  setSession: (accessToken: string, user: AuthUser) => {
-    set({ accessToken, user });
-    setAccessTokenCookie(accessToken);
+  hydrateFromCookie: () => {
+    const token = readAccessTokenFromCookie();
+
+    if (token && !get().accessToken) {
+      set({ accessToken: token });
+    }
+
+    return !!get().accessToken;
   },
+
+  getAccessToken: () => {
+    const { accessToken } = get();
+
+    if (accessToken) {
+      return accessToken;
+    }
+
+    const token = readAccessTokenFromCookie();
+
+    if (token) {
+      set({ accessToken: token });
+      return token;
+    }
+
+    return null;
+  },
+
+  setUser: (user: User) => {
+    set({ user });
+  },
+
   setAccessToken: (accessToken: string) => {
     set({ accessToken });
     setAccessTokenCookie(accessToken);
   },
+
   clearSession: () => {
     set({ accessToken: null, user: null });
     clearAccessTokenCookie();

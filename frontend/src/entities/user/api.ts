@@ -3,7 +3,7 @@ import type {
   AuthResponse,
   RegisterPayload,
   LoginPayload,
-  RefreshResponse,
+  User,
 } from "@/entities/user/types";
 
 const register = async (payload: RegisterPayload) => {
@@ -15,11 +15,15 @@ const login = async (payload: LoginPayload) => {
 };
 
 const refreshToken = async () => {
-  return apiClient.post<RefreshResponse, RefreshResponse>("/auth/refresh");
+  return apiClient.post<AuthResponse, AuthResponse>("/auth/refresh");
 };
 
 const logout = async () => {
   return apiClient.post<void, void>("/auth/logout");
+};
+
+const currentUser = async () => {
+  return apiClient.get<User, User>("/user/currentUser");
 };
 
 export default {
@@ -27,4 +31,5 @@ export default {
   login,
   refreshToken,
   logout,
+  currentUser,
 };

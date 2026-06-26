@@ -15,12 +15,8 @@ export function useRegister() {
     mutationFn: ({ confirmPassword: _, ...payload }: RegisterFormValues) =>
       userEntity.api.register(payload),
     onSuccess: (data: AuthResponse) => {
-      const { accessToken, user } = data;
-      if (user) {
-        userEntity.store.setSession(accessToken, user);
-      } else {
-        userEntity.store.setAccessToken(accessToken);
-      }
+      const { accessToken } = data;
+      userEntity.store.setAccessToken(accessToken);
       router.push(ROUTES.chats);
     },
   });

@@ -14,12 +14,8 @@ export function useLogin() {
   return useMutation({
     mutationFn: (payload: LoginFormValues) => userEntity.api.login(payload),
     onSuccess: (data: AuthResponse) => {
-      const { accessToken, user } = data;
-      if (user) {
-        userEntity.store.setSession(accessToken, user);
-      } else {
-        userEntity.store.setAccessToken(accessToken);
-      }
+      const { accessToken } = data;
+      userEntity.store.setAccessToken(accessToken);
       router.push(ROUTES.chats);
     },
   });

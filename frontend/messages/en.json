@@ -23,7 +23,10 @@
     "logout": "Logout"
   },
   "chat": {
-    "emptyState": "Chats will appear here."
+    "title": "Chats",
+    "sidebarEmpty": "Your conversations will show up here.",
+    "onlineStatus": "Online",
+    "emptyState": "Select a chat to start messaging."
   },
   "validation": {
     "usernameMin": "Username must be at least 3 characters",

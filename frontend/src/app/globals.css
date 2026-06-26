@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 :root {
   --background: #fafaf9;
@@ -15,8 +15,7 @@
   --destructive-foreground: #b91c1c;
   --ring: #a8a29e;
   --surface: #f5f5f4;
-  --hover: #f5f5f4;
-  --selected: #f5f5f4;
+  --selected: #6e6963;
 }
 
 .dark {
@@ -34,8 +33,7 @@
   --destructive-foreground: #fca5a5;
   --ring: #78716c;
   --surface: #292524;
-  --hover: #383433;
-  --selected: #44403c;
+  --selected: #bdb9b8;
 }
 
 @theme inline {

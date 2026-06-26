@@ -65,7 +65,7 @@ function CustomSelectInner<T extends string | number>({
                   setOpen(false);
                 }}
                 className={cn(
-                  "w-full px-3 flex rounded-none",
+                  "w-full px-3 flex rounded-none bg-ring",
                   active && "bg-selected font-medium",
                 )}
               >

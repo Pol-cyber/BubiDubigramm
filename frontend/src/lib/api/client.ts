@@ -2,7 +2,6 @@ import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { ROUTES } from "@/routes";
 import { user } from "@/entities";
 import { ApiError } from "./errors";
-import { RefreshResponse } from "@/entities/user/types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
@@ -31,7 +30,7 @@ const refreshClient = axios.create({
 let refreshPromise: Promise<string> | null = null;
 
 apiClient.interceptors.request.use((config) => {
-  const token = user.store.get().accessToken;
+  const token = user.store.getAccessToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
