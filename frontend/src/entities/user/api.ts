@@ -26,10 +26,22 @@ const currentUser = async () => {
   return apiClient.get<User, User>("/user/currentUser");
 };
 
+const searchByEmail = async (email: string) => {
+  return apiClient.get<User[], User[]>("/user/search", {
+    params: { email },
+  });
+};
+
+const getById = async (id: string) => {
+  return apiClient.get<User, User>(`/user/${id}`);
+};
+
 export default {
   register,
   login,
   refreshToken,
   logout,
   currentUser,
+  searchByEmail,
+  getById,
 };

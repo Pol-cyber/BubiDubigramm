@@ -8,7 +8,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "p-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer",
+        "flex items-center justify-center p-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer",
         className,
       )}
       {...props}

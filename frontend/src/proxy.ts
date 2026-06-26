@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from "next/server";
 
-import { AUTH_REDIRECT, UNAUTH_REDIRECT, isGuestOnlyRoute } from '@/routes';
+import { AUTH_REDIRECT, UNAUTH_REDIRECT, isGuestOnlyRoute } from "@/routes";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const isAuth = !!request.cookies.get('accessToken');
+  const isAuth = !!request.cookies.get("accessToken");
   const isGuestRoute = isGuestOnlyRoute(pathname);
 
   if (!isAuth && !isGuestRoute) {
@@ -20,5 +20,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)'],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };

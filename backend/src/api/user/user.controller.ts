@@ -1,4 +1,4 @@
-import { Controller, Get, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Param, Query } from '@nestjs/common';
 import { UserService } from './user.service';
 import { Authorization } from 'src/common/decorators/autorization.decorator';
 import { Authorize } from 'src/common/decorators/autorize.decorator';
@@ -12,5 +12,20 @@ export class UserController {
   @Get('currentUser')
   getCurrentUser(@Authorize() user: User) {
     return this.userService.getCurrentUser(user);
+  }
+
+  @Authorization()
+  @Get('search')
+  searchByEmail(
+    @Authorize('id') userId: string,
+    @Query('email') email: string,
+  ) {
+    return this.userService.searchByEmail(userId, email ?? '');
+  }
+
+  @Authorization()
+  @Get(':id')
+  getPublicUser(@Param('id') id: string) {
+    return this.userService.getPublicUser(id);
   }
 }

@@ -26,7 +26,20 @@
     "title": "Chats",
     "sidebarEmpty": "Your conversations will show up here.",
     "onlineStatus": "Online",
-    "emptyState": "Select a chat to start messaging."
+    "emptyState": "Select a chat to start messaging.",
+    "newChat": "New chat",
+    "searchByEmail": "Search by email...",
+    "searchHint": "Type at least 2 characters to search.",
+    "searching": "Searching...",
+    "noUsersFound": "No users found.",
+    "close": "Close",
+    "loading": "Loading...",
+    "you": "You",
+    "messagePlaceholder": "Write a message...",
+    "sendMessage": "Send message",
+    "startConversation": "Say hello to {name}! Your chat will be saved after the first message.",
+    "userNotFound": "User not found.",
+    "unread": "Unread message"
   },
   "validation": {
     "usernameMin": "Username must be at least 3 characters",

@@ -45,7 +45,7 @@ export function ChatSidebarProfile({ className }: ChatSidebarProfileProps) {
   return (
     <div
       className={cn(
-        "border-t border-border bg-surface/60 p-3 backdrop-blur-sm",
+        "border-t border-border bg-surface/60 p-1 backdrop-blur-sm",
         className,
       )}
     >

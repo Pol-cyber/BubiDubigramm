@@ -45,7 +45,7 @@ function CustomSelectInner<T extends string | number>({
       <Button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="w-full px-3 flex justify-between items-center gap-1"
+        className="w-full px-3 gap-1"
       >
         <span>{selectedOption?.label ?? placeholder}</span>
 
@@ -65,7 +65,7 @@ function CustomSelectInner<T extends string | number>({
                   setOpen(false);
                 }}
                 className={cn(
-                  "w-full px-3 flex rounded-none bg-ring",
+                  "w-full px-3 rounded-none bg-ring",
                   active && "bg-selected font-medium",
                 )}
               >
