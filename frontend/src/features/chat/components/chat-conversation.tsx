@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { chat, user } from "@/entities";
 import type { Chat, Message } from "@/entities/chat";
+import { chatKeys } from "@/entities/chat/query-keys";
 import type { User } from "@/entities/user/types";
 import { ROUTES } from "@/routes";
 
@@ -33,13 +34,13 @@ export function ChatConversation({
   const [partnerOnline, setPartnerOnline] = useState(false);
 
   const { data: chatMessages, isLoading: isLoadingMessages } = useQuery({
-    queryKey: ["chat-messages", chatId],
+    queryKey: chatKeys.messages(chatId ?? "", currentUserId ?? ""),
     queryFn: () => chat.api.getMessages(chatId!),
-    enabled: !!chatId,
+    enabled: !!chatId && !!currentUserId,
   });
 
   const { data: chats = [], isLoading: isLoadingChats } = useQuery({
-    queryKey: ["chats"],
+    queryKey: chatKeys.chats(currentUserId ?? ""),
     queryFn: chat.api.getChats,
     enabled: !!currentUserId,
   });
@@ -56,6 +57,11 @@ export function ChatConversation({
   )?.user;
 
   const partner: User | undefined = partnerFromChat ?? recipient;
+
+  useEffect(() => {
+    setMessages([]);
+    setPartnerOnline(false);
+  }, [chatId, currentUserId]);
 
   useEffect(() => {
     if (chatMessages) setMessages(chatMessages);
@@ -81,20 +87,22 @@ export function ChatConversation({
     };
 
     const handleRead = ({ chatId: readChatId }: { chatId: string }) => {
-      if (readChatId !== chatId) return;
+      if (readChatId !== chatId || !currentUserId) return;
 
-      queryClient.setQueryData<Chat[]>(["chats"], (current = []) =>
-        current.map((item) => {
-          if (item.id !== readChatId) return item;
+      queryClient.setQueryData<Chat[]>(
+        chatKeys.chats(currentUserId),
+        (current = []) =>
+          current.map((item) => {
+            if (item.id !== readChatId) return item;
 
-          return {
-            ...item,
-            messages: item.messages.map((entry) => ({
-              ...entry,
-              isRead: true,
-            })),
-          };
-        }),
+            return {
+              ...item,
+              messages: item.messages.map((entry) => ({
+                ...entry,
+                isRead: true,
+              })),
+            };
+          }),
       );
     };
 
@@ -186,8 +194,10 @@ export function ChatConversation({
     const message = await waitForMessage(createdChat.id, text);
     setMessages([message]);
 
-    queryClient.setQueryData<Chat[]>(["chats"], (current = []) =>
-      upsertChat(current, { ...createdChat, messages: [message] }),
+    queryClient.setQueryData<Chat[]>(
+      chatKeys.chats(currentUserId),
+      (current = []) =>
+        upsertChat(current, { ...createdChat, messages: [message] }),
     );
     router.replace(ROUTES.chat(createdChat.id));
   };

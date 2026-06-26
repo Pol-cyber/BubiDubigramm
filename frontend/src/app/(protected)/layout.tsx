@@ -12,8 +12,14 @@ export default function ProtectedLayout({
   const [hydrated] = useState(() => user.store.hydrateFromCookie());
   const accessToken = user.store.useStore((state) => state.accessToken);
 
+  useEffect(() => {
+    if (!accessToken) {
+      user.store.set({ user: null });
+    }
+  }, [accessToken]);
+
   const { data } = useQuery({
-    queryKey: ["currentUser"],
+    queryKey: ["currentUser", accessToken],
     queryFn: user.api.currentUser,
     enabled: hydrated && !!accessToken,
     retry: false,

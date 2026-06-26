@@ -1,5 +1,4 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import { ROUTES } from "@/routes";
 import { user } from "@/entities";
 import { ApiError } from "./errors";
 
@@ -67,7 +66,6 @@ apiClient.interceptors.response.use(
       return apiClient(config);
     } catch {
       user.store.clearSession();
-      if (typeof window !== "undefined") window.location.href = ROUTES.login;
       throw new ApiError(401, "Session expired");
     }
   },

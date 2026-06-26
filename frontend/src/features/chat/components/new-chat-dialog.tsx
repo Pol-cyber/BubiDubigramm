@@ -9,6 +9,7 @@ import { Button } from "@/components/button";
 import { Iconify } from "@/components/iconify/iconify";
 import { chat, user } from "@/entities";
 import type { User } from "@/entities/user/types";
+import { chatKeys } from "@/entities/chat/query-keys";
 import { ROUTES } from "@/routes";
 import { findChatWithUser, getInitials } from "../lib/chat-utils";
 
@@ -37,10 +38,12 @@ export function NewChatDialog({ open, onClose }: NewChatDialogProps) {
     }
   }, [open]);
 
+  const currentUserId = user.store.useStore((state) => state.user?.id);
+
   const { data: chats = [] } = useQuery({
-    queryKey: ["chats"],
+    queryKey: chatKeys.chats(currentUserId ?? ""),
     queryFn: chat.api.getChats,
-    enabled: open,
+    enabled: open && !!currentUserId,
   });
 
   const { data: results = [], isLoading } = useQuery({

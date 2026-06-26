@@ -9,6 +9,7 @@ import { Button } from "@/components/button";
 import { Iconify } from "@/components/iconify/iconify";
 import { chat, user } from "@/entities";
 import type { Chat } from "@/entities/chat";
+import { chatKeys } from "@/entities/chat/query-keys";
 
 import { upsertChat } from "../lib/chat-utils";
 import { useChatSocket } from "../providers/chat-socket-provider";
@@ -25,17 +26,18 @@ export function ChatSidebar() {
   const currentUserId = user.store.useStore((state) => state.user?.id);
 
   const { data: chats = [], isLoading } = useQuery({
-    queryKey: ["chats"],
+    queryKey: chatKeys.chats(currentUserId ?? ""),
     queryFn: chat.api.getChats,
     enabled: !!currentUserId,
   });
 
   useEffect(() => {
-    if (!socket) return;
+    if (!socket || !currentUserId) return;
 
     const handleChatUpdated = (updatedChat: Chat) => {
-      queryClient.setQueryData<Chat[]>(["chats"], (current = []) =>
-        upsertChat(current, updatedChat),
+      queryClient.setQueryData<Chat[]>(
+        chatKeys.chats(currentUserId),
+        (current = []) => upsertChat(current, updatedChat),
       );
     };
 
@@ -44,7 +46,7 @@ export function ChatSidebar() {
     return () => {
       socket.off("chat:updated", handleChatUpdated);
     };
-  }, [socket, queryClient]);
+  }, [socket, queryClient, currentUserId]);
 
   return (
     <>
