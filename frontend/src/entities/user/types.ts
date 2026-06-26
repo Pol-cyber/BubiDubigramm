@@ -1,4 +1,4 @@
-export interface AuthUser {
+export interface User {
   id: string;
   username: string;
   email: string;
@@ -16,10 +16,5 @@ export interface LoginPayload {
 }
 
 export interface AuthResponse {
-  accessToken: string;
-  user?: AuthUser;
-}
-
-export interface RefreshResponse {
   accessToken: string;
 }

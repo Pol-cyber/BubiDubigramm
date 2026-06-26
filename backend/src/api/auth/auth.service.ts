@@ -9,7 +9,7 @@ import type { RegisterRequestDto } from './dto/register.request.dto';
 import { hash, verify } from 'argon2';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
-import { JwtPayload } from './interfaces/jwt-payload.interface';
+import { JwtPayload } from '../../common/interfaces/jwt-payload.interface';
 import type { Request, Response } from 'express';
 import { isDev } from 'src/utils/is-dev.utils';
 import ms, { type StringValue } from 'ms';
@@ -52,10 +52,7 @@ export class AuthService {
       data: { username, email, password: hashedPassword },
     });
 
-    return {
-      ...this.authenticateUser(res, { id: user.id }),
-      user: { id: user.id, username, email },
-    };
+    return this.authenticateUser(res, { id: user.id });
   }
 
   async login(res: Response, payload: LoginRequestDto) {
@@ -75,10 +72,7 @@ export class AuthService {
       throw new NotFoundException('Invalid username or password');
     }
 
-    return {
-      ...this.authenticateUser(res, { id: user.id }),
-      user: { id: user.id, username: user.username, email: user.email },
-    };
+    return this.authenticateUser(res, { id: user.id });
   }
 
   async refreshToken(req: Request, res: Response) {
