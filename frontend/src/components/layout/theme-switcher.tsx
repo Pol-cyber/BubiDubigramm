@@ -12,7 +12,9 @@ export function ThemeSwitcher() {
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="px-3"
     >
-      <Iconify icon="ix:light-dark" width={20} />
+      <div className="min-h-5 min-w-5">
+        <Iconify icon="ix:light-dark" width={20} />
+      </div>
     </Button>
   );
 }
