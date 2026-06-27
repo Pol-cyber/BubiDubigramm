@@ -37,9 +37,15 @@
     "you": "You",
     "messagePlaceholder": "Write a message...",
     "sendMessage": "Send message",
+    "openStickers": "Open stickers",
+    "stickers": "Stickers",
+    "addSticker": "Add sticker",
+    "sendSticker": "Send sticker",
+    "stickersEmpty": "Upload your first sticker with +",
     "startConversation": "Say hello to {name}! Your chat will be saved after the first message.",
     "userNotFound": "User not found.",
-    "unread": "Unread message"
+    "unread": "Unread message",
+    "sticker": "Sticker"
   },
   "validation": {
     "usernameMin": "Username must be at least 3 characters",

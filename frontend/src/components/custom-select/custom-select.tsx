@@ -49,7 +49,9 @@ function CustomSelectInner<T extends string | number>({
       >
         <span>{selectedOption?.label ?? placeholder}</span>
 
-        <Iconify icon={open ? "fe:arrow-up" : "fe:arrow-down"} width={18} />
+        <div className="min-h-4.5 min-w-4.5">
+          <Iconify icon={open ? "fe:arrow-up" : "fe:arrow-down"} width={18} />
+        </div>
       </Button>
 
       {open && (

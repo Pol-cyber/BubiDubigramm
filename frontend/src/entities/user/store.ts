@@ -1,6 +1,5 @@
 import { create } from "zustand";
 
-import { getQueryClient } from "@/lib/query-client";
 import { ROUTES } from "@/routes";
 
 import type { User } from "./types";
@@ -81,10 +80,8 @@ const methods = {
 
   clearSession: () => {
     clearAccessTokenCookie();
-    getQueryClient().clear();
-    set({ accessToken: null, user: null });
     void api.logout();
-    window.location.href = ROUTES.login;
+    window.location.replace(ROUTES.login);
   },
 };
 

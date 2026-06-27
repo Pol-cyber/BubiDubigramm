@@ -31,6 +31,11 @@ let refreshPromise: Promise<string> | null = null;
 apiClient.interceptors.request.use((config) => {
   const token = user.store.getAccessToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
+
+  if (config.data instanceof FormData) {
+    delete config.headers["Content-Type"];
+  }
+
   return config;
 });
 

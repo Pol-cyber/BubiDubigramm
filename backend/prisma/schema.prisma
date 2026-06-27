@@ -19,6 +19,7 @@ model User {
 
   chats ChatMember[]
   messages Message[]
+  stickers Sticker[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -58,6 +59,15 @@ model Message {
 
   chat   Chat @relation(fields: [chatId], references: [id], onDelete: Cascade)
   sender User @relation(fields: [senderId], references: [id])
+}
+
+model Sticker {
+  id        String   @id @default(uuid())
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User[]
 }
 
 enum Role {
