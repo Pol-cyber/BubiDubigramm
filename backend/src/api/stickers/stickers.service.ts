@@ -1,12 +1,8 @@
-import {
-  BadRequestException,
-  Injectable,
-  InternalServerErrorException,
-} from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 
 import { randomUUID } from 'crypto';
 
-import { copyFile, mkdir, unlink, writeFile } from 'fs/promises';
+import { mkdir, unlink } from 'fs/promises';
 
 import * as path from 'path';
 import { MIME_TO_EXTENSION } from 'src/common/constants/file.constants';
@@ -14,6 +10,7 @@ import { MIME_TO_EXTENSION } from 'src/common/constants/file.constants';
 import { PrismaService } from 'src/infra/prisma/prisma.service';
 
 import { STICKERS_DIR, stickerPublicUrl } from 'src/utils/uploads-path.util';
+import { saveFileToDisk } from 'src/utils/save-file';
 
 @Injectable()
 export class StickersService {
@@ -48,7 +45,7 @@ export class StickersService {
     await mkdir(STICKERS_DIR, { recursive: true });
 
     try {
-      await this.saveFileToDisk(file, filePath);
+      await saveFileToDisk(file, filePath);
 
       return await this.prisma.sticker.create({
         data: {
@@ -64,21 +61,5 @@ export class StickersService {
 
       throw new InternalServerErrorException('Failed to save sticker');
     }
-  }
-
-  private async saveFileToDisk(file: Express.Multer.File, filePath: string) {
-    if (file.buffer) {
-      await writeFile(filePath, file.buffer);
-
-      return;
-    }
-
-    if (file.path) {
-      await copyFile(file.path, filePath);
-
-      return;
-    }
-
-    throw new BadRequestException('Invalid file payload');
   }
 }

@@ -1,3 +1,4 @@
+import { MarkdownContent } from "@/components/markdown-content";
 import type { Message } from "@/entities/chat";
 import { getStickerMessageSrc, isStickerMessage } from "@/entities/sticker";
 import { cn } from "@/lib/utils";
@@ -34,7 +35,13 @@ export function MessageBubble({ message, isOwn }: MessageBubbleProps) {
             className="max-h-40 max-w-[160px] object-contain"
           />
         ) : (
-          <p className="text-sm leading-relaxed break-words">{message.text}</p>
+          <MarkdownContent
+            content={message.text}
+            className={cn(
+              isOwn &&
+                "[&_code]:bg-primary-foreground/15 [&_a]:text-primary-foreground",
+            )}
+          />
         )}
         <p
           className={cn(

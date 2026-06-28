@@ -30,6 +30,7 @@ export function ChatListItem({
   const partner = getChatPartner(chat, currentUserId);
   const lastMessage = chat.messages[0];
   const isSticker = lastMessage && isStickerMessage(lastMessage.text);
+  const isImage = lastMessage && lastMessage.text.startsWith("![](");
   const hasUnread = hasUnreadMessages(chat, currentUserId, isActive);
 
   if (!partner) return null;
@@ -85,10 +86,12 @@ export function ChatListItem({
         >
           {lastMessage
             ? lastMessage.senderId === currentUserId
-              ? `${t("you")}: ${isSticker ? t("sticker") : lastMessage.text}`
+              ? `${t("you")}: ${isSticker ? t("sticker") : isImage ? t("image") : lastMessage.text}`
               : isSticker
                 ? t("sticker")
-                : lastMessage.text
+                : isImage
+                  ? t("image")
+                  : lastMessage.text
             : partner.email}
         </p>
       </div>

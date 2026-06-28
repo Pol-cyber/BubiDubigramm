@@ -6,6 +6,7 @@ import { ChatsModule } from './chats/chats.module';
 import { StickersModule } from './stickers/stickers.module';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { UPLOADS_ROOT } from 'src/utils/uploads-path.util';
+import { ImagesModule } from './images/images.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { UPLOADS_ROOT } from 'src/utils/uploads-path.util';
       rootPath: UPLOADS_ROOT,
       serveRoot: '/uploads',
     }),
+    ImagesModule,
   ],
 })
 export class ApiModule {}

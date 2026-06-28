@@ -70,6 +70,13 @@ model Sticker {
   user User[]
 }
 
+model Image {
+  id        String   @id @default(uuid())
+  url       String
+  createdAt DateTime @default(now())
+
+}
+
 enum Role {
   USER
   ADMIN

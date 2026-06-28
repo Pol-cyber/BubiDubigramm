@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -32,6 +32,8 @@ export function ChatConversation({
   const currentUserId = user.store.useStore((state) => state.user?.id);
   const [messages, setMessages] = useState<Message[]>([]);
   const [partnerOnline, setPartnerOnline] = useState(false);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const didInitialScrollRef = useRef(false);
 
   const { data: chatMessages, isLoading: isLoadingMessages } = useQuery({
     queryKey: chatKeys.messages(chatId ?? "", currentUserId ?? ""),
@@ -61,7 +63,20 @@ export function ChatConversation({
   useEffect(() => {
     setMessages([]);
     setPartnerOnline(false);
+    didInitialScrollRef.current = false;
   }, [chatId, currentUserId]);
+
+  useEffect(() => {
+    if (!chatId || isLoadingMessages || didInitialScrollRef.current) return;
+
+    const container = messagesContainerRef.current;
+    if (!container) return;
+
+    requestAnimationFrame(() => {
+      container.scrollTop = container.scrollHeight;
+      didInitialScrollRef.current = true;
+    });
+  }, [chatId, isLoadingMessages, chatMessages, partner]);
 
   useEffect(() => {
     if (chatMessages) setMessages(chatMessages);
@@ -224,7 +239,7 @@ export function ChatConversation({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-surface">
-      <header className="flex items-center gap-3 border-b border-border bg-card px-5 py-4">
+      <div className="flex items-center gap-3 border-b border-border bg-card px-5 py-4">
         <div className="relative shrink-0">
           <div className="flex size-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
             {getInitials(partner.username)}
@@ -241,9 +256,12 @@ export function ChatConversation({
             {partnerOnline ? t("onlineStatus") : partner.email}
           </p>
         </div>
-      </header>
+      </div>
 
-      <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
+      <div
+        ref={messagesContainerRef}
+        className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 scrollbar-none"
+      >
         {messages.length === 0 && (
           <div className="flex flex-1 items-center justify-center">
             <p className="max-w-xs text-center text-sm text-muted">
